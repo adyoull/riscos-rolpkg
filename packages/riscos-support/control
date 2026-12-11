@@ -3,7 +3,7 @@ Architecture: arm64
 Maintainer: Andrew Youll <adyoull@users.noreply.github.com>
 Section: misc
 Priority: optional
-Depends: dosfstools
+Depends: dosfstools, riscos-rom (>= 5.31-37)
 Recommends: riscos-risc3d
 Conflicts: systemd-sysv, sysvinit-core
 Breaks: riscos-harddisc (<< 1.0.0060-1)
