@@ -46,6 +46,13 @@
 # !RISC3DSetup) and MesaLibs 20.3.5.0.23-1 (riscos-mesa's shared libraries,
 # new here), as in the riscos-packages PackMan repository.
 #
+# From 1.0.0084-1, the Desktop file and Status are rewritten in place: a
+# new file renamed over them (as 1.0.0083-1 did) has none of the old one's
+# extended attributes, and RISC OS on Linux keeps a file's RISC OS type in
+# one (user.RISC_OS.LoadExec) when its name has no ",xxx". A Desktop file
+# RISC OS had saved (plain "Desktop") became Text, and the boot stopped at
+# the * prompt, listing it (the owner, 15 Dec).
+#
 # From 1.0.0083-1: RISC3D 0.16.0.4-1 (with !RISC3DStats in Apps.Utilities)
 # and, for a package updated in place, its lookat too (the boot looks at an
 # app the new version brings), as for one installed fresh.
@@ -83,7 +90,7 @@ look_at () {
           /^\|Start RISCOS BootBoot/ { inb = 1 }
           inb && /^\|End/ { print l; inb = 0 }
           { print }
-        ' "$dt" > "$dt.new" && mv "$dt.new" "$dt"
+        ' "$dt" > "$dt.new" && cat "$dt.new" > "$dt" && rm -f "$dt.new"
       else
         printf '\n%s\n%s\n%s\n' "|Start RISCOS BootBoot 0.01 Auto tasks" "$line" "|End" >> "$dt"
       fi
@@ -115,7 +122,8 @@ for d in "$root"/usr/share/riscos/packman/*; do
         chown -R 1000:1000 "$pk/Info/$name"
         # (the Status line's version, the rest as it was; no newline added at the end)
         awk -F'\t' -v OFS='\t' -v n="$name" -v v="$want" '$1 == n { $2 = v } { printf "%s%s", (NR > 1 ? "\n" : ""), $0 }' "$st" > "$st.new"
-        mv "$st.new" "$st"
+        cat "$st.new" > "$st"
+        rm -f "$st.new"
         chown 1000:1000 "$st"
         echo "PackMan package $name updated from $have to $want."
         look_at "$d"

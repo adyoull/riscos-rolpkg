@@ -133,6 +133,18 @@ if [ "$1" = configure ]; then
   # PackMan packages that come with RISC OS on Linux (RDPServer), installed
   # as PackMan would, once (see the script)
   /usr/lib/riscos/install-packman-packages
+  # (1.0.0084-1) 1.0.0083-1's installer rewrote the boot's Desktop file by
+  # renaming a new file over it, which lost its RISC OS type when that was
+  # an extended attribute (a plain "Desktop", as RISC OS saves it): it
+  # became Text, and the boot stopped at the * prompt. The type goes back
+  # in its name, as on a new image ("Desktop,fea": RISC OS still sees
+  # "Desktop", and saves into it)
+  b='/riscos/HardDisc4/!Boot/Choices/Boot'
+  if [ -f "$b/Desktop" ] && [ ! -e "$b/Desktop,fea" ]; then
+    mv "$b/Desktop" "$b/Desktop,fea"
+    chown 1000:1000 "$b/Desktop,fea"
+    echo "The boot's Desktop file has its type back (Desktop,fea)."
+  fi
   # Folio (from 1.0.0032-1) opens PDF files: a file in the boot's Tasks sets
   # PDF's run action to Folio's !Run. Put there once (the stamp), so
   # deleting it to choose another viewer is kept. From 1.0.0033-1 it's a
