@@ -46,6 +46,10 @@
 # !RISC3DSetup) and MesaLibs 20.3.5.0.23-1 (riscos-mesa's shared libraries,
 # new here), as in the riscos-packages PackMan repository.
 #
+# From 1.0.0083-1: RISC3D 0.16.0.4-1 (with !RISC3DStats in Apps.Utilities)
+# and, for a package updated in place, its lookat too (the boot looks at an
+# app the new version brings), as for one installed fresh.
+#
 # Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
 set -e
 root=${1:-}
@@ -64,6 +68,28 @@ dt=$(ro "$hd/!Boot/Choices/Boot/Desktop" fea)
 components () {
   sed -n 's/^Components: *//p' "$1" | tr ',' '\n' | sed 's/(.*)//; s/^ *//; s/ *$//' | tr . / |
     sed 's|^Resources/|!Boot/Resources/|'
+}
+# look at: Filer_Boot in the Desktop file's BootBoot section, as PackMan does
+# (from 1.0.0083-1 also when a package is updated in place: RISC3D
+# 0.16.0.4-1 brings !RISC3DStats, which has the boot look at it)
+look_at () {
+  if [ -f "$1/lookat" ] && [ -f "$dt" ]; then
+    while read -r app; do
+      [ -n "$app" ] || continue
+      line="Filer_Boot IXFS:\$.riscos.HardDisc4.$app"
+      grep -qxF "$line" "$dt" && continue
+      if grep -q '^|Start RISCOS BootBoot' "$dt"; then
+        awk -v l="$line" '
+          /^\|Start RISCOS BootBoot/ { inb = 1 }
+          inb && /^\|End/ { print l; inb = 0 }
+          { print }
+        ' "$dt" > "$dt.new" && mv "$dt.new" "$dt"
+      else
+        printf '\n%s\n%s\n%s\n' "|Start RISCOS BootBoot 0.01 Auto tasks" "$line" "|End" >> "$dt"
+      fi
+    done < "$1/lookat"
+    chown 1000:1000 "$dt"
+  fi
 }
 for d in "$root"/usr/share/riscos/packman/*; do
   [ -d "$pk" ] || continue
@@ -92,6 +118,7 @@ for d in "$root"/usr/share/riscos/packman/*; do
         mv "$st.new" "$st"
         chown 1000:1000 "$st"
         echo "PackMan package $name updated from $have to $want."
+        look_at "$d"
       fi
       continue
     fi
@@ -140,23 +167,6 @@ for d in "$root"/usr/share/riscos/packman/*; do
     cat "$d/status" >> "$st"
     chown 1000:1000 "$st"
   fi
-  # look at: Filer_Boot in the Desktop file's BootBoot section, as PackMan does
-  if [ -f "$d/lookat" ] && [ -f "$dt" ]; then
-    while read -r app; do
-      [ -n "$app" ] || continue
-      line="Filer_Boot IXFS:\$.riscos.HardDisc4.$app"
-      grep -qxF "$line" "$dt" && continue
-      if grep -q '^|Start RISCOS BootBoot' "$dt"; then
-        awk -v l="$line" '
-          /^\|Start RISCOS BootBoot/ { inb = 1 }
-          inb && /^\|End/ { print l; inb = 0 }
-          { print }
-        ' "$dt" > "$dt.new" && mv "$dt.new" "$dt"
-      else
-        printf '\n%s\n%s\n%s\n' "|Start RISCOS BootBoot 0.01 Auto tasks" "$line" "|End" >> "$dt"
-      fi
-    done < "$d/lookat"
-    chown 1000:1000 "$dt"
-  fi
+  look_at "$d"
 done
 exit 0
