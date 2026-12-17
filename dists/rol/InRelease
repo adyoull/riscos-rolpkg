@@ -1,0 +1,37 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Origin: riscos-rolpkg
+Label: RISC OS on Linux
+Suite: rol
+Codename: rol
+Date: Thu, 17 Dec 2026 22:01:58 UTC
+Architectures: arm64 all
+Components: main
+Description: RISC OS on Linux: RISC OS, its Linux side and kernels
+MD5Sum:
+ 360b6417362a319f7dd700bbeaab901b 16989 main/binary-arm64/Packages
+ 1adbf56e543ef04a4d5d6aea5270a9d6 3680 main/binary-arm64/Packages.xz
+ 561866787d3cad910e86153b82333bd0 1579 main/binary-all/Packages
+ 7ab7e561d0cc0e92d3cab3269cb395bc 688 main/binary-all/Packages.xz
+SHA256:
+ 194d7acb23a8b1b1045b3aba6ecfe736ded97bfdac86960ba0f6a1fbc08cd122 16989 main/binary-arm64/Packages
+ 039a32c4c5c20dac6d8f6c2cae080b57c0b77384830f31689eb9858853f2ced4 3680 main/binary-arm64/Packages.xz
+ 6a91c4fc90110fa90a6c01a7b44fd319b8910faf3aaa1b957ed9c0730f272d4b 1579 main/binary-all/Packages
+ 6bcfcc838c5d7de4cffdf7c554beda24663e8e9c6baf214bc73ea496acfc76c9 688 main/binary-all/Packages.xz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEx8yYjSX9+vgA4K1uAZr/c3l0ocMFAmskW9YACgkQAZr/c3l0
+ocO10BAAoljY8BKE0JeQTNekPVM2oitdoEdv6cFJPliZ3kKxZF9LDR4OD38hnW+l
+7PO0/FOvumfP+IEm8e2zjY0XEYwm24tyW2mRpDh1m4Daj+s4kRIHmq3PDuAGn4Jw
+jDFPMaoQ2gnzopZMMxqyWVmXvNuqvyn20O6Rzv+R/BugX/g2HGFgP5rF9qgmZzYt
+5P3OM+6wjYFvLKLRDOc8eJQTfficphaaLRZQEycLzIW6nLE6Bd0RzTb9Fyz7oopE
+YB8QtfTEDXLJs0Bat3RW8omL46JFUkUpupA3BkHWDPbqQUZ2mvwieIL+TDcNpP10
+3wt9UlgI12vVbuETITvKy2JZTg5vlHXAMK3gR1x0hrf2D+bh+xC+4a2tW9V14Gk0
+udnIAlfZdatVO92z1Jdxlergm8jxb/SeMlyuGBRX2uchmwCiHfX25xYZlL2PvgFl
+jgzeuG9kMRsoGgCgkNLAdj2bgWDDIBXfnTEb3hyg1LvwrOIufFL48syuAYBo9Pad
+u6G2IuABgJ8picg00X4DuSLogkdR8mck7xmNS2ECLxp4kh5ZuGCcRu8GjmWrDLvM
+vWXIpLBQr+JZeOt3rtiK5WNDysu4eDFKDX5wn1FpdYwddwNRsxF0+J5bVyWsgS4C
+ONf0TxqUpvgwF8zLvxnFYguNOS1bUcjegmksu/bgHEH6jEP7mU4=
+=QUbe
+-----END PGP SIGNATURE-----
