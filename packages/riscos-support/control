@@ -10,7 +10,9 @@ Breaks: riscos-harddisc (<< 1.0.0060-1)
 Homepage: https://github.com/adyoull/riscos-rolpkg
 Description: The Linux side of RISC OS on Linux
  What runs RISC OS on Linux: init, rol-fb (screen, keyboard and mouse),
- rol-snd (sound), rol-netd (network and Wi-Fi), rol-cmd (Linux commands
+ rol-snd (sound), rol-netd (network, Wi-Fi, the firewall and the VPN,
+ with Debian's nftables and openvpn, which Updates installs after it),
+ rol-cmd (Linux commands
  for RISC OS, with the root password), rol-usbd (USB devices for RISC
  OS), QEMU for machines that can't run 32-bit code (qemu-arm-riscos),
  rol-print (RISC OS's print jobs to Linux's CUPS), NativeSupport, and

@@ -85,6 +85,27 @@ if [ "$(id -u)" = 0 ] && [ "${1:-}" != --fetch ] && [ ! -e "$offered" ] \
     fi
   fi
 fi
+# The firewall's and the VPN's Linux programs, Debian's nftables and
+# openvpn (rol-netd uses them from riscos-support 1.0.0105-1), once: after
+# the update rather than with it, and without what they recommend
+# (openvpn's easy-rsa recommends a chain that ends in a smart-card daemon,
+# polkit and elogind, none of it used here). Not again if they're taken
+# away: /var/lib/riscos/fwvpn-offered.
+fwvpn=/var/lib/riscos/fwvpn-offered
+if [ "$(id -u)" = 0 ] && [ "${1:-}" != --fetch ] && [ ! -e "$fwvpn" ]; then
+  if [ "$(dpkg-query -W -f='${db:Status-Abbrev}\n' nftables openvpn 2>/dev/null | grep -c '^ii')" = 2 ]; then
+    mkdir -p /var/lib/riscos && touch "$fwvpn"
+  elif apt-cache show nftables openvpn >/dev/null 2>&1; then
+    echo "Installing the firewall's and the VPN's Linux programs (nftables, openvpn)..."
+    if stdbuf -oL -eL apt-get -o APT::Status-Fd=1 -y --no-install-recommends \
+         -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold install nftables openvpn; then
+      mkdir -p /var/lib/riscos && touch "$fwvpn"
+      apt-get clean || true
+    else
+      echo "The firewall's and the VPN's programs weren't installed: Updates tries again next time."
+    fi
+  fi
+fi
 # Three firmware packages that came in only because firmware-misc-nonfree
 # recommends them (riscos-support 1.0.0055-1 didn't stop that; 1.0.0056-1's
 # pin does): NVIDIA and Intel graphics chips' firmware, which nothing here
