@@ -57,6 +57,8 @@
 # and, for a package updated in place, its lookat too (the boot looks at an
 # app the new version brings), as for one installed fresh.
 #
+# From 1.0.0087-1: RISC3D 0.20.0.2-1 (RISC3D release 0.48).
+#
 # Copyright (c) 2026 Andrew Youll. MIT licence (see LICENSE).
 set -e
 root=${1:-}
