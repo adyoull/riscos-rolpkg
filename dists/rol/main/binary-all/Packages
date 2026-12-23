@@ -1,0 +1,39 @@
+Package: riscos-harddisc
+Version: 1.0.0086-1
+Architecture: all
+Installed-Size: 64704
+Maintainer: Andrew Youll <adyoull@users.noreply.github.com>
+Section: misc
+Priority: optional
+Depends: riscos-support (>= 1.0.0044-1)
+Homepage: https://github.com/adyoull/riscos-rolpkg
+Description: RISC OS on Linux's own parts of HardDisc4
+ The RISC OS side of RISC OS on Linux, in HardDisc4: the Updates and
+ Linux network, Linux firewall and Linux VPN Configure plug-ins, the hard
+ disc icon (DiscIcon), RiSH
+ (the RISC Shell: the Linux terminal, in Apps), and the LinuxShell (*Linux) and USBDriver
+ modules. Your own files and choices are never touched.
+Filename: pool/riscos-harddisc_1.0.0086-1_all.deb
+Size: 20697344
+MD5sum: 4edf4b5ecf29a3fdd1dd8ff946e72ad9
+SHA256: ed2969f105ebdbec48f9f98b3f628396cb07943249eb3e62e086244b6c2ede31
+
+Package: riscos-harddisc
+Version: 1.0.0087-1
+Architecture: all
+Installed-Size: 64913
+Maintainer: Andrew Youll <adyoull@users.noreply.github.com>
+Section: misc
+Priority: optional
+Depends: riscos-support (>= 1.0.0044-1)
+Homepage: https://github.com/adyoull/riscos-rolpkg
+Description: RISC OS on Linux's own parts of HardDisc4
+ The RISC OS side of RISC OS on Linux, in HardDisc4: the Updates and
+ Linux network, Linux firewall and Linux VPN Configure plug-ins, the hard
+ disc icon (DiscIcon), RiSH
+ (the RISC Shell: the Linux terminal, in Apps), and the LinuxShell (*Linux) and USBDriver
+ modules. Your own files and choices are never touched.
+Filename: pool/riscos-harddisc_1.0.0087-1_all.deb
+Size: 20779144
+MD5sum: 1f3a2d4af4e483b39b6734203cc0ea1a
+SHA256: f3fd3cc48ead609cd7a41e1acce0ab95e492a3386fda2ff5f0538dfb0d6675a5
