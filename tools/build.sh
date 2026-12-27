@@ -85,6 +85,7 @@ for spec in "$@"; do
       args=()
       for p in '!Boot/Resources/Configure/!ROLUpdate' '!Boot/Resources/Configure/!LinuxNet' '!Boot/Resources/Configure/!LinuxPrint' \
                '!Boot/Resources/Configure/!LinuxFW' '!Boot/Resources/Configure/!LinuxVPN' \
+               '!Boot/Resources/Configure/!NativeApps' \
                '!Boot/Resources/Configure/!WheelSetup' 'TestBed/Modules/KVMWheel,ffa' \
                '!Boot/Resources/!DiscIcon' '!Boot/Resources/!NetWatch' '!Boot/Resources/!Battery' 'TestBed/Modules/LinuxShell,ffa' \
                'TestBed/Modules/USBDriver,ffa' 'TestBed/Modules/LinuxAudio,ffa' 'TestBed/Codec/LinuxCodec,ffa' 'TestBed/Codec/ReadMe,fff' \
