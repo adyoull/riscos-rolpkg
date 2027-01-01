@@ -1,0 +1,18 @@
+Origin: riscos-rolpkg
+Label: RISC OS on Linux
+Suite: rol
+Codename: rol
+Date: Fri, 01 Jan 2027 20:01:29 UTC
+Architectures: arm64 all
+Components: main
+Description: RISC OS on Linux: RISC OS, its Linux side and kernels
+MD5Sum:
+ cdfb2b33db2e4f7f343d931ba47d689d 31640 main/binary-arm64/Packages
+ b98baee21ecd89f2bb6b7b8bc2674ac4 4528 main/binary-arm64/Packages.xz
+ 741ceeb66fda95588ee93201c2400ccb 4925 main/binary-all/Packages
+ e1f57cb2a2500391f6acc76248e92a1c 1000 main/binary-all/Packages.xz
+SHA256:
+ 1f8460a2f1636a870456deb072c74e89cb282e3c290f9c90ee1b2b67a013d762 31640 main/binary-arm64/Packages
+ f71dfaf8a8a21e348030725eb826738a230e03c539d79f752a7507d7ca4ad2ef 4528 main/binary-arm64/Packages.xz
+ 744d1fff7711c7eacf446560308c5c36c1907aaa7f386ba6a8487ee396634afe 4925 main/binary-all/Packages
+ f62eb87447a81378321626584066f08ba87f7afeed207625ab63777aedbbe080 1000 main/binary-all/Packages.xz
