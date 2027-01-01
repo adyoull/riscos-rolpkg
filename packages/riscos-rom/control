@@ -3,6 +3,7 @@ Architecture: arm64
 Maintainer: Andrew Youll <adyoull@users.noreply.github.com>
 Section: misc
 Priority: optional
+Breaks: riscos-support (<< 1.0.0115-1)
 Homepage: https://github.com/adyoull/riscos-rolpkg
 Description: RISC OS 5.31 for RISC OS on Linux
  RISC OS itself (its ROM image, /opt/riscos/RISCOS.IMG), built from RISC

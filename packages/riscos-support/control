@@ -3,7 +3,7 @@ Architecture: arm64
 Maintainer: Andrew Youll <adyoull@users.noreply.github.com>
 Section: misc
 Priority: optional
-Depends: dosfstools, riscos-rom (>= 5.31-37)
+Depends: dosfstools, riscos-rom (>= 5.31-64)
 Recommends: riscos-risc3d
 Conflicts: systemd-sysv, sysvinit-core
 Breaks: riscos-harddisc (<< 1.0.0060-1)
@@ -13,8 +13,8 @@ Description: The Linux side of RISC OS on Linux
  rol-snd (sound), rol-netd (network, Wi-Fi, the firewall and the VPN,
  with Debian's nftables and openvpn, which Updates installs after it),
  rol-cmd (Linux commands
- for RISC OS, with the root password), rol-usbd (USB devices for RISC
- OS), QEMU for machines that can't run 32-bit code (qemu-arm-riscos),
+ for RISC OS, with the root password), rol-usbd (USB devices and CD
+ drives for RISC OS), QEMU for machines that can't run 32-bit code (qemu-arm-riscos),
  rol-print (RISC OS's print jobs to Linux's CUPS), NativeSupport, and
  this repository's source and key. A restart puts a new version to use.
  Recommends riscos-risc3d, so that RISC OS programs can draw with the GPU
